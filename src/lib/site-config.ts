@@ -1,11 +1,11 @@
 export const siteConfig = {
-  name: "Meb Mover",
+  name: "Els Movers",
   tagline: "Property moving, handled with care.",
   description:
     "Residential and commercial property moving, packing, and storage services. Get an instant quote or book your move online.",
   phone: "+1 (555) 019-2837",
   phoneHref: "tel:+15550192837",
-  email: "hello@mebmover.example",
+  email: "hello@elsmovers.example",
   address: "482 Harborview Lane, Springfield, ST 62704",
   hours: "Mon–Sat, 7am–7pm",
   nav: [

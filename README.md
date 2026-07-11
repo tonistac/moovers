@@ -1,7 +1,7 @@
-# Meb Mover
+# Els Movers
 
 A mobile-friendly marketing and lead-generation website for a property/moving
-company, built with Next.js and Supabase. "Meb Mover" and all copy,
+company, built with Next.js and Supabase. "Els Movers" and all copy,
 pricing, and branding in this repo are **placeholders** — swap them out for
 your real business details before launching (see [Customizing](#customizing)).
 
