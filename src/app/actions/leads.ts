@@ -23,9 +23,14 @@ export async function submitLead(
 ): Promise<LeadFormState> {
   const name = str(formData, "name");
   const email = str(formData, "email");
+  const preferredDate = str(formData, "preferred_date");
 
   if (!name || !email) {
     return { success: false, error: "Name and email are required." };
+  }
+
+  if (type === "booking" && !preferredDate) {
+    return { success: false, error: "Please select a move date." };
   }
 
   const supabase = await createClient();
@@ -37,7 +42,7 @@ export async function submitLead(
     origin_address: str(formData, "origin_address"),
     destination_address: str(formData, "destination_address"),
     property_size: str(formData, "property_size"),
-    preferred_date: str(formData, "preferred_date"),
+    preferred_date: preferredDate,
     preferred_time_slot: str(formData, "preferred_time_slot"),
     message: str(formData, "message"),
   });

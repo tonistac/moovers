@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { submitLead, type LeadFormState, type LeadType } from "@/app/actions/leads";
+import { AvailabilityCalendar } from "@/components/AvailabilityCalendar";
 import { propertySizes, timeSlots } from "@/lib/site-config";
 
 const copy: Record<LeadType, { submitLabel: string; successMessage: string }> = {
@@ -23,7 +24,13 @@ const inputClasses =
   "w-full rounded-md border border-charcoal-100 px-4 py-3 text-base text-charcoal-900 placeholder:text-charcoal-500/60 focus:border-charcoal-500 focus:outline-none focus:ring-2 focus:ring-charcoal-500/30";
 const labelClasses = "block text-sm font-medium text-charcoal-900 mb-1.5";
 
-export function LeadForm({ type }: { type: LeadType }) {
+export function LeadForm({
+  type,
+  bookingCounts,
+}: {
+  type: LeadType;
+  bookingCounts?: Record<string, number>;
+}) {
   const action = submitLead.bind(null, type);
   const [state, formAction, pending] = useActionState<LeadFormState, FormData>(
     action,
@@ -134,16 +141,22 @@ export function LeadForm({ type }: { type: LeadType }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="preferred_date" className={labelClasses}>
+          <label className={labelClasses}>
             {showSchedule ? "Move date" : "Estimated move date"}
           </label>
-          <input
-            id="preferred_date"
-            name="preferred_date"
-            type="date"
-            required={showSchedule}
-            className={inputClasses}
-          />
+          {showSchedule ? (
+            <AvailabilityCalendar
+              name="preferred_date"
+              counts={bookingCounts ?? {}}
+            />
+          ) : (
+            <input
+              id="preferred_date"
+              name="preferred_date"
+              type="date"
+              className={inputClasses}
+            />
+          )}
         </div>
 
         {showSchedule && (
