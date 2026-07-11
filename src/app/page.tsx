@@ -16,7 +16,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/quote"
-                className="rounded-md bg-coral-500 px-6 py-3 text-center font-semibold text-charcoal-900 hover:bg-coral-400"
+                className="rounded-md bg-coral-500 px-6 py-3 text-center font-semibold text-charcoal-900 hover:bg-coral-600"
               >
                 Get an Instant Quote
               </Link>

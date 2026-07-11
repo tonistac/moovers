@@ -141,21 +141,26 @@ export function LeadForm({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className={labelClasses}>
-            {showSchedule ? "Move date" : "Estimated move date"}
-          </label>
           {showSchedule ? (
-            <AvailabilityCalendar
-              name="preferred_date"
-              counts={bookingCounts ?? {}}
-            />
+            <>
+              <label className={labelClasses}>Move date</label>
+              <AvailabilityCalendar
+                name="preferred_date"
+                counts={bookingCounts ?? {}}
+              />
+            </>
           ) : (
-            <input
-              id="preferred_date"
-              name="preferred_date"
-              type="date"
-              className={inputClasses}
-            />
+            <>
+              <label htmlFor="preferred_date" className={labelClasses}>
+                Estimated move date
+              </label>
+              <input
+                id="preferred_date"
+                name="preferred_date"
+                type="date"
+                className={inputClasses}
+              />
+            </>
           )}
         </div>
 
@@ -218,7 +223,7 @@ export function LeadForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-400 disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-600 disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Submitting…" : copy[type].submitLabel}
       </button>

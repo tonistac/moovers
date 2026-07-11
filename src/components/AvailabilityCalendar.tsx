@@ -127,7 +127,9 @@ export function AvailabilityCalendar({ name, counts }: AvailabilityCalendarProps
                   ? "cursor-not-allowed text-charcoal-500/40"
                   : "text-charcoal-900 hover:bg-charcoal-100",
                 isSelected ? "bg-coral-500 hover:bg-coral-500" : "",
-              ].join(" ")}
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               {day}
               {count > 0 && !disabled && (

@@ -42,7 +42,7 @@ export default function ServicesPage() {
         </p>
         <Link
           href="/quote"
-          className="mt-6 inline-block rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-400"
+          className="mt-6 inline-block rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-600"
         >
           Get an Instant Quote
         </Link>

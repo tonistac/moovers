@@ -32,7 +32,7 @@ export function Header() {
         <div className="hidden md:block">
           <Link
             href="/quote"
-            className="rounded-md bg-coral-500 px-4 py-2 text-sm font-semibold text-charcoal-900 hover:bg-coral-400"
+            className="rounded-md bg-coral-500 px-4 py-2 text-sm font-semibold text-charcoal-900 hover:bg-coral-600"
           >
             Get a Quote
           </Link>

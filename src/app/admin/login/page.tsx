@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-400 disabled:opacity-60"
+            className="w-full rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-600 disabled:opacity-60"
           >
             {pending ? "Signing in…" : "Sign in"}
           </button>

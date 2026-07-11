@@ -9,9 +9,11 @@ export const metadata: Metadata = {
 
 export default async function BookPage() {
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("booking_counts")
     .select("preferred_date, count");
+
+  if (error) console.error("Failed to load booking counts:", error);
 
   const bookingCounts: Record<string, number> = {};
   for (const row of data ?? []) {
