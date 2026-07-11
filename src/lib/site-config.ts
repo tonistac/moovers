@@ -11,6 +11,7 @@ export const siteConfig = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
+    { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
@@ -75,6 +76,19 @@ export const propertySizes = [
   { value: "3br", label: "3 Bedroom" },
   { value: "house", label: "House (4+ Bedroom)" },
   { value: "office", label: "Office / Commercial" },
+] as const;
+
+export const pricingTable = [
+  { value: "studio", label: "Studio", price: "$500 – $800" },
+  { value: "1br", label: "1 Bedroom", price: "$700 – $1,100" },
+  { value: "2br", label: "2 Bedroom", price: "$1,100 – $1,600" },
+  { value: "3br", label: "3 Bedroom", price: "$1,600 – $2,300" },
+  { value: "house", label: "House (4+ Bedroom)", price: "$2,000 – $3,200" },
+  {
+    value: "office",
+    label: "Office / Commercial",
+    price: "Custom quote — priced by square footage and equipment",
+  },
 ] as const;
 
 export const timeSlots = [
