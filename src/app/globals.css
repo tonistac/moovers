@@ -2,18 +2,17 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #211f1c;
 
   /* Brand palette — swap these to rebrand the whole site */
-  --color-brand-50: #eef4fb;
-  --color-brand-100: #d7e6f5;
-  --color-brand-500: #2563a8;
-  --color-brand-600: #1e5488;
-  --color-brand-700: #17436c;
-  --color-brand-900: #0f2a45;
-  --color-accent-400: #fbbf24;
-  --color-accent-500: #f59e0b;
-  --color-accent-600: #d97706;
+  --color-charcoal-50: #f7f7f6;
+  --color-charcoal-100: #ececea;
+  --color-charcoal-500: #57534e;
+  --color-charcoal-700: #3a3733;
+  --color-charcoal-900: #211f1c;
+  --color-coral-400: #ff9478;
+  --color-coral-500: #fb6f52;
+  --color-coral-600: #e2543a;
 }
 
 @theme inline {
@@ -22,26 +21,18 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  --color-brand-50: var(--color-brand-50);
-  --color-brand-100: var(--color-brand-100);
-  --color-brand-500: var(--color-brand-500);
-  --color-brand-600: var(--color-brand-600);
-  --color-brand-700: var(--color-brand-700);
-  --color-brand-900: var(--color-brand-900);
-  --color-accent-400: var(--color-accent-400);
-  --color-accent-500: var(--color-accent-500);
-  --color-accent-600: var(--color-accent-600);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-charcoal-50: var(--color-charcoal-50);
+  --color-charcoal-100: var(--color-charcoal-100);
+  --color-charcoal-500: var(--color-charcoal-500);
+  --color-charcoal-700: var(--color-charcoal-700);
+  --color-charcoal-900: var(--color-charcoal-900);
+  --color-coral-400: var(--color-coral-400);
+  --color-coral-500: var(--color-coral-500);
+  --color-coral-600: var(--color-coral-600);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }

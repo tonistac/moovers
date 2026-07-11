@@ -30,7 +30,7 @@ export default async function AdminDashboardPage({
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-brand-900">Leads</h1>
+      <h1 className="text-2xl font-bold text-charcoal-900">Leads</h1>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {typeFilters.map((filter) => {
@@ -42,8 +42,8 @@ export default async function AdminDashboardPage({
               href={href}
               className={`rounded-full px-4 py-1.5 text-sm font-medium ${
                 active
-                  ? "bg-brand-900 text-white"
-                  : "bg-brand-50 text-brand-700 hover:bg-brand-100"
+                  ? "bg-charcoal-900 text-white"
+                  : "bg-charcoal-50 text-charcoal-700 hover:bg-charcoal-100"
               }`}
             >
               {filter.label}

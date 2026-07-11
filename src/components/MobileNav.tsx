@@ -12,14 +12,14 @@ export function MobileNav({ open, onLinkClick }: MobileNavProps) {
   if (!open) return null;
 
   return (
-    <div className="md:hidden border-t border-brand-100 bg-white">
+    <div className="md:hidden border-t border-charcoal-100 bg-white">
       <nav className="flex flex-col px-4 py-3">
         {siteConfig.nav.map((item) => (
           <Link
             key={item.href}
             href={item.href}
             onClick={onLinkClick}
-            className="py-3 text-base font-medium text-brand-900 border-b border-brand-50 last:border-none"
+            className="py-3 text-base font-medium text-charcoal-900 border-b border-charcoal-50 last:border-none"
           >
             {item.label}
           </Link>
@@ -27,7 +27,7 @@ export function MobileNav({ open, onLinkClick }: MobileNavProps) {
         <Link
           href="/quote"
           onClick={onLinkClick}
-          className="mt-4 rounded-md bg-accent-500 px-4 py-3 text-center font-semibold text-brand-900"
+          className="mt-4 rounded-md bg-coral-500 px-4 py-3 text-center font-semibold text-charcoal-900"
         >
           Get a Quote
         </Link>
