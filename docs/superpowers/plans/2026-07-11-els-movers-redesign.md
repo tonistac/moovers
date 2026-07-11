@@ -413,8 +413,7 @@ Create `src/components/AvailabilityCalendar.test.tsx`:
 
 ```tsx
 import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { AvailabilityCalendar } from "@/components/AvailabilityCalendar";
 
 const SYSTEM_DATE = new Date(2026, 6, 15); // July 15, 2026
@@ -459,20 +458,26 @@ describe("AvailabilityCalendar", () => {
     let day = 15;
     while (new Date(2026, 6, day).getDay() === 0) day++;
     const key = dateKey(2026, 6, day);
-    render(
+    const { container } = render(
       <AvailabilityCalendar name="preferred_date" counts={{ [key]: 2 }} />
     );
-    expect(screen.getByText("2")).toBeInTheDocument();
+    // Scoped to the badge element specifically — the day-of-month button
+    // for day "2" also renders the text "2", so an unscoped getByText("2")
+    // matches both and throws a multiple-elements error.
+    const badge = container.querySelector(".bg-charcoal-700");
+    expect(badge).toHaveTextContent("2");
   });
 
-  it("selecting an enabled date sets the hidden input value", async () => {
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  it("selecting an enabled date sets the hidden input value", () => {
     let day = 20;
     while (new Date(2026, 6, day).getDay() === 0) day++;
     const { container } = render(
       <AvailabilityCalendar name="preferred_date" counts={{}} />
     );
-    await user.click(screen.getByRole("button", { name: String(day) }));
+    // fireEvent (synchronous) instead of userEvent — userEvent's internal
+    // scheduling does not play well with vi.useFakeTimers() here and the
+    // interaction hangs; fireEvent needs no such coordination for a plain click.
+    fireEvent.click(screen.getByRole("button", { name: String(day) }));
     const hidden = container.querySelector(
       'input[type="hidden"]'
     ) as HTMLInputElement;

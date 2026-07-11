@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { submitLead, type LeadFormState, type LeadType } from "@/app/actions/leads";
+import { AvailabilityCalendar } from "@/components/AvailabilityCalendar";
 import { propertySizes, timeSlots } from "@/lib/site-config";
 
 const copy: Record<LeadType, { submitLabel: string; successMessage: string }> = {
@@ -20,10 +21,16 @@ const copy: Record<LeadType, { submitLabel: string; successMessage: string }> = 
 };
 
 const inputClasses =
-  "w-full rounded-md border border-brand-100 px-4 py-3 text-base text-brand-900 placeholder:text-brand-500/60 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30";
-const labelClasses = "block text-sm font-medium text-brand-900 mb-1.5";
+  "w-full rounded-md border border-charcoal-100 px-4 py-3 text-base text-charcoal-900 placeholder:text-charcoal-500/60 focus:border-charcoal-500 focus:outline-none focus:ring-2 focus:ring-charcoal-500/30";
+const labelClasses = "block text-sm font-medium text-charcoal-900 mb-1.5";
 
-export function LeadForm({ type }: { type: LeadType }) {
+export function LeadForm({
+  type,
+  bookingCounts,
+}: {
+  type: LeadType;
+  bookingCounts?: Record<string, number>;
+}) {
   const action = submitLead.bind(null, type);
   const [state, formAction, pending] = useActionState<LeadFormState, FormData>(
     action,
@@ -32,7 +39,7 @@ export function LeadForm({ type }: { type: LeadType }) {
 
   if (state?.success) {
     return (
-      <div className="rounded-lg bg-brand-50 p-6 text-brand-900" role="status">
+      <div className="rounded-lg bg-charcoal-50 p-6 text-charcoal-900" role="status">
         {copy[type].successMessage}
       </div>
     );
@@ -134,16 +141,27 @@ export function LeadForm({ type }: { type: LeadType }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="preferred_date" className={labelClasses}>
-            {showSchedule ? "Move date" : "Estimated move date"}
-          </label>
-          <input
-            id="preferred_date"
-            name="preferred_date"
-            type="date"
-            required={showSchedule}
-            className={inputClasses}
-          />
+          {showSchedule ? (
+            <>
+              <label className={labelClasses}>Move date</label>
+              <AvailabilityCalendar
+                name="preferred_date"
+                counts={bookingCounts ?? {}}
+              />
+            </>
+          ) : (
+            <>
+              <label htmlFor="preferred_date" className={labelClasses}>
+                Estimated move date
+              </label>
+              <input
+                id="preferred_date"
+                name="preferred_date"
+                type="date"
+                className={inputClasses}
+              />
+            </>
+          )}
         </div>
 
         {showSchedule && (
@@ -205,7 +223,7 @@ export function LeadForm({ type }: { type: LeadType }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-accent-500 px-6 py-3 font-semibold text-brand-900 hover:bg-accent-400 disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-md bg-coral-500 px-6 py-3 font-semibold text-charcoal-900 hover:bg-coral-600 disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Submitting…" : copy[type].submitLabel}
       </button>

@@ -53,4 +53,14 @@ describe("LeadForm", () => {
       expect.any(FormData)
     );
   });
+
+  it("renders the availability calendar (not a native date input) for booking requests", () => {
+    const { container } = render(
+      <LeadForm type="booking" bookingCounts={{}} />
+    );
+    expect(container.querySelector('input[type="date"]')).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /next month/i })
+    ).toBeInTheDocument();
+  });
 });

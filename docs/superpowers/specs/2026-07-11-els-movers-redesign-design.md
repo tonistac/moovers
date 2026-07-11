@@ -108,8 +108,7 @@ migration is now just the view — no other schema changes are needed since
 `property_size` is unchanged):
 
 ```sql
-create view booking_counts
-with (security_invoker = true) as
+create view booking_counts as
 select preferred_date, count(*) as count
 from leads
 where type = 'booking' and preferred_date is not null
@@ -117,6 +116,15 @@ group by preferred_date;
 
 grant select on booking_counts to anon;
 ```
+
+Note: `security_invoker` is intentionally omitted. `leads` has RLS enabled
+with no `anon` SELECT policy, so a `security_invoker` view would enforce the
+querying role's RLS and silently return zero rows for anonymous visitors.
+Without it, the view runs with the view owner's privileges and aggregates
+across all bookings regardless of the querying role — safe here since the
+view only ever exposes a date and a count, never PII. (See
+`supabase/migrations/0003_booking_counts_security_definer.sql`, which
+corrects the original `0002_booking_counts.sql` migration.)
 
 The view only ever exposes a date and a count — no names, emails, or
 addresses. `AvailabilityCalendar` fetches this via a small server component

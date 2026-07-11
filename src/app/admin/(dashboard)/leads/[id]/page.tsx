@@ -34,21 +34,21 @@ export default async function LeadDetailPage({
 
   return (
     <div>
-      <Link href="/admin" className="text-sm font-medium text-brand-700 hover:text-brand-900">
+      <Link href="/admin" className="text-sm font-medium text-charcoal-700 hover:text-charcoal-900">
         ← Back to leads
       </Link>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-brand-900">{lead.name}</h1>
-          <p className="text-sm capitalize text-brand-700">{lead.type} request</p>
+          <h1 className="text-2xl font-bold text-charcoal-900">{lead.name}</h1>
+          <p className="text-sm capitalize text-charcoal-700">{lead.type} request</p>
         </div>
 
         <form action={updateStatus} className="flex items-center gap-2">
           <select
             name="status"
             defaultValue={lead.status}
-            className="rounded-md border border-brand-100 px-3 py-2 text-sm capitalize"
+            className="rounded-md border border-charcoal-100 px-3 py-2 text-sm capitalize"
           >
             {leadStatuses.map((status) => (
               <option key={status} value={status} className="capitalize">
@@ -58,7 +58,7 @@ export default async function LeadDetailPage({
           </select>
           <button
             type="submit"
-            className="rounded-md bg-brand-900 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
+            className="rounded-md bg-charcoal-900 px-4 py-2 text-sm font-semibold text-white hover:bg-charcoal-700"
           >
             Update
           </button>
@@ -70,13 +70,13 @@ export default async function LeadDetailPage({
           .filter(([, value]) => Boolean(value))
           .map(([label, value]) => (
             <div key={label}>
-              <dt className="text-sm font-semibold text-brand-900">{label}</dt>
-              <dd className="mt-1 text-brand-700">{value}</dd>
+              <dt className="text-sm font-semibold text-charcoal-900">{label}</dt>
+              <dd className="mt-1 text-charcoal-700">{value}</dd>
             </div>
           ))}
       </dl>
 
-      <p className="mt-8 text-xs text-brand-500">
+      <p className="mt-8 text-xs text-charcoal-500">
         Submitted {new Date(lead.created_at).toLocaleString()}
       </p>
     </div>
